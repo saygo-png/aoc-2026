@@ -15,6 +15,7 @@ test day f = do
 
 examplesForDay :: Int -> (Maybe String, Maybe String)
 examplesForDay = \case
+  1 -> (ex @Int 186276, ex @Int 193050)
   _ -> (Nothing, Nothing)
   where
     ex :: (Show a) => a -> Maybe String
