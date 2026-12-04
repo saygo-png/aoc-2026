@@ -16,19 +16,15 @@ readDay _ = error "give one day number, e.g. watch 5"
 
 ghcidArgs :: String -> [String]
 ghcidArgs dayModule =
-  [ "--command=cabal repl lib:aoc26 " <> quietRepl
-  , "--warnings"
+  [ "--command=cabal repl lib:aoc26 --repl-options=-w --repl-options=-ignore-dot-ghci"
+  , "--warnings" -- run main even if something warns
+  , "--no-status"
+  , "--no-height-limit"
+  , "--clear"
+  , "--no-title"
   , "--reload=inputs"
   , "--test=" <> mergedOutput (dayModule <> ".main")
   ]
-
-quietRepl :: String
-quietRepl =
-  unwords
-    [ "--repl-options=-Wno-prepositive-qualified-module"
-    , "--repl-options=-Wno-missing-export-lists"
-    , "--repl-options=-Wno-name-shadowing"
-    ]
 
 -- | Run an IO action with stderr pointed at stdout, both unbuffered, so
 -- prints and traces show up in the order they happened. ghcid reads stdout

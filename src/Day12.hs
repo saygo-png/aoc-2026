@@ -4,7 +4,7 @@ import AoC (solve)
 import Relude
 
 main :: IO ()
-main = solve 12 part1 part2
+main = solve False 12 part1 part2
 
 part1 :: Text -> Int
 part1 _ = 0

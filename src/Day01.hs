@@ -6,7 +6,7 @@ import Relude
 import Relude.Unsafe qualified as Unsafe
 
 main :: IO ()
-main = solve 1 part1 part2
+main = solve False 1 part1 part2
 
 parse :: Text -> [Int]
 parse t = lines t & map (T.decimal @Int >>> fromRight (error "not a number") >>> fst)
